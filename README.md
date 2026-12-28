@@ -75,7 +75,7 @@ Contributor • 2024 – Present
 - Karim, A., ..., **G. Kaur**, et al. "Study of Small Satellite Constellation for High-Resolution GHG Monitoring" (IAC 2023)  
 - And more (full list on ResearchGate / Google Scholar)
 
-**Upcoming**: Contributing to survey strategies / yield simulations paper for JATIS HWO Special Edition (submission Jan 2026).
+- Latouf, N., Spohn, C., ..., **G. Kaur**, et al. "Possible observational survey strategies to maximize exoplanet yields" (JATIS 12(4), 041043, 2026). [doi:10.1117/1.JATIS.12.4.041043](https://doi.org/10.1117/1.JATIS.12.4.041043)
 
 ### Presentations & Conferences
 - IAC 2025, 2024, 2023, 2022  
