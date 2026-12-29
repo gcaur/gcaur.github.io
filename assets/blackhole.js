@@ -281,18 +281,18 @@
     pinned = margin >= 165 && vh >= 560;
     host.classList.toggle('pinned', pinned);
     if (pinned) {
-      size = Math.min(255, margin * .80);
+      size = Math.min(205, margin * .65);
       host.style.left = margin / 2 + 'px'; host.style.top = vh - size * .34 - 62 + 'px';
       region = { l: 6 - margin / 2, r: Math.min(vw * .42, 560), t: -Math.min(vh - 150, 470), b: size * .34 + 50 };
     } else {
       // too narrow for a free margin: sit in the empty strip above the headline and scroll with it
-      const r = hero.getBoundingClientRect(); size = vw < 480 ? 106 : 128;
+      const r = hero.getBoundingClientRect(); size = vw < 480 ? 86 : 102;
       const x = Math.max(28, margin) + size * .5;      // flush with the text column
       host.style.left = x + 'px'; host.style.top = r.top + scrollY + 46 + 'px';
       region = { l: 8 - x, r: Math.min(vw - x - 6, 520), t: -40, b: Math.min(vh * .62, 440) };
     }
     unit = Math.max(23, Math.min(36, size * .15));
-    core.style.width = size * .62 + 'px'; core.style.height = size * .46 + 'px';
+    core.style.width = size * .62 + 'px'; core.style.height = Math.max(44, size * .46) + 'px';
     cap.style.top = size * .34 + 'px';
     for (const b of blobs) { b.x = clampTo(b.x, region.l + b.r, region.r - b.r); b.y = clampTo(b.y, region.t + b.r, region.b - b.r); }
     resize();
