@@ -193,7 +193,7 @@
   vec3 aces(vec3 x){return clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.);}
   float dith(vec2 p){return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715))))-.5;}
   void main(){vec2 u=gl_FragCoord.xy/res;vec4 c=texture(s,u);vec3 g=texture(b,u).rgb;
-    vec2 e=min(u,1.-u)*res;float f=smoothstep(0.,min(res.x,res.y)*.09,min(e.x,e.y));
+    vec2 e=min(u,1.-u)*res;vec2 z=smoothstep(vec2(0.),vec2(min(res.x,res.y)*.34),e);float f=z.x*z.y;
     g*=mix(1.,.25,smoothstep(.6,1.,c.a)*(1.-smoothstep(.0,.12,max(c.r,c.g))));
     vec3 l=aces((c.rgb+g*.17*f)*.85);l=pow(l,vec3(1./2.2));
     // only the glow, never the solid parts, carries partial alpha
@@ -467,8 +467,8 @@
   function frame(now) {
     raf = 0; if (dead) return;
     const raw = (now - last) / 1000; last = now;
-    // drop resolution on machines that cannot keep up
-    if (raw < .25) { slow = slow * .95 + raw * .05; if (slow > .030 && qMax > 1) { qMax = Math.max(1, Math.min(q, qMax) - .35); slow = 0; resize(); } }
+    // drop resolution on machines that cannot keep up (a steady 30 fps is usually a battery-saver cap, not strain)
+    if (raw < .25) { slow = slow * .95 + raw * .05; if (slow > .046 && qMax > 1) { qMax = Math.max(1, Math.min(q, qMax) - .35); slow = 0; resize(); } }
     step(Math.min(raw, .04));
     const busy = blobs.length + puffs.length > 0;
     if (busy !== wasBusy) { wasBusy = busy; resize(); }
