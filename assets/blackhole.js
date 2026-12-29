@@ -281,15 +281,15 @@
     pinned = margin >= 165 && vh >= 560;
     host.classList.toggle('pinned', pinned);
     if (pinned) {
-      size = Math.min(300, margin * .94);
-      host.style.left = vw - margin / 2 + 'px'; host.style.top = vh - size * .34 - 62 + 'px';
-      region = { l: -Math.min(vw * .42, 560), r: margin / 2 - 6, t: -Math.min(vh - 150, 470), b: size * .34 + 50 };
+      size = Math.min(255, margin * .80);
+      host.style.left = margin / 2 + 'px'; host.style.top = vh - size * .34 - 62 + 'px';
+      region = { l: 6 - margin / 2, r: Math.min(vw * .42, 560), t: -Math.min(vh - 150, 470), b: size * .34 + 50 };
     } else {
       // too narrow for a free margin: sit in the empty strip above the headline and scroll with it
-      const r = hero.getBoundingClientRect(); size = vw < 480 ? 124 : 150;
-      const x = vw - Math.max(28, margin) - size * .5;
+      const r = hero.getBoundingClientRect(); size = vw < 480 ? 106 : 128;
+      const x = Math.max(28, margin) + size * .5;      // flush with the text column
       host.style.left = x + 'px'; host.style.top = r.top + scrollY + 46 + 'px';
-      region = { l: -Math.min(x - 8, 520), r: vw - x - 6, t: -40, b: Math.min(vh * .62, 440) };
+      region = { l: 8 - x, r: Math.min(vw - x - 6, 520), t: -40, b: Math.min(vh * .62, 440) };
     }
     unit = Math.max(23, Math.min(36, size * .15));
     core.style.width = size * .62 + 'px'; core.style.height = size * .46 + 'px';
@@ -340,7 +340,7 @@
     flare = 1;
     for (let i = 0; i < 4; i++) {
       const a = base + (i / 3 - .28) * spread + (Math.random() - .5) * .14, s = 330 + 150 * ((i * 2) % 3) / 2 + Math.random() * 50;
-      const c = Math.cos(a), d = Math.sin(a);
+      const c = -Math.cos(a), d = Math.sin(a);
       addBlob(c * size * .3, d * size * .12, c * s - d * 60, d * s + c * 60, unit * (1.04 - .06 * (i % 3)), 0);
     }
     setMode('dispersed'); resize();
@@ -389,8 +389,9 @@
         // spiral inward, stretching as it goes
         const a = 26000 / (d + 40) + 90;
         b.vx += (-b.x / d * a - b.y / d * a * .35) * dt; b.vy += (-b.y / d * a + b.x / d * a * .35) * dt;
-        const damp = Math.exp(-.9 * dt); b.vx *= damp; b.vy *= damp;
-        if (d < size * .2) { flare = Math.min(1, flare + .12); drop(b); continue; }
+        b.fell = (b.fell || 0) + dt;                    // orbits decay, so nothing circles for long
+        const damp = Math.exp(-(.9 + b.fell * .5) * dt); b.vx *= damp; b.vy *= damp;
+        if (d < size * (.2 + .05 * b.fell)) { flare = Math.min(1, flare + .12); drop(b); continue; }
         b.r += (b.R * clampTo((d - size * .16) / (size * .5), .12, 1) - b.r) * Math.min(1, dt * 9);
       } else {
         const damp = Math.exp(-1.9 * dt); b.vx *= damp; b.vy *= damp;
